@@ -56,7 +56,7 @@ optimizer = optim.SGD(model.parameters(), lr=0.006, momentum=0.9, dampening=0, w
 #optimizer = LineSearch(model.parameters(), max_step_size=0.5); opt_name = f'ls_b{batch_size_trn}'   # my optimizer
 
 # learning rate schedular
-#scheduler = torch.optim.lr_scheduler.CosineAnnealingWarmRestarts(optimizer, T_0=20, eta_min=0.00001)
+scheduler = torch.optim.lr_scheduler.CosineAnnealingWarmRestarts(optimizer, T_0=20, eta_min=0.00001)
 
 # logging
 experiment_name = f'{dataset_name}_{opt_name}'
@@ -153,7 +153,7 @@ for epoch in range(num_epochs):
 
             trn_loss = 0.0
 
-    #scheduler.step()
+    scheduler.step()
 
     # save epoch result    
     if save_model:
