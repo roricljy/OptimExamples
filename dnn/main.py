@@ -17,7 +17,7 @@ from user_loss.focal_loss import *
 #torch.backends.cudnn.enabled = False
 
 os.environ["CUDA_DEVICE_ORDER"]="PCI_BUS_ID"
-os.environ["CUDA_VISIBLE_DEVICES"]= "1"
+os.environ["CUDA_VISIBLE_DEVICES"]= "0"
 use_cuda = torch.cuda.is_available()
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 
@@ -34,7 +34,7 @@ save_model = False         # save model at each epoch
 save_best = True            # save best model
 show_test_result = True
 
-num_epochs = 3
+num_epochs = 5
 batch_size_trn = 64
 batch_size_val = 1000
 log_frequency = 10

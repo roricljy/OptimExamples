@@ -3,6 +3,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 import torch.utils.data as data_utils
 from torchvision import datasets, transforms
+import warnings
+
+warnings.filterwarnings("ignore", message="dtype\\(\\): align should be passed")
 
 # CIFAR Input: 3 channel 32 x 32 images
 class TestCNN(nn.Module):
