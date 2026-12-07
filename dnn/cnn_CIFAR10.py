@@ -89,12 +89,12 @@ def load_data(batch_size_trn, batch_size_val):
     val_transform = transforms.Compose([transforms.ToTensor(), transforms.Normalize(*stats)])
 
     trn_dataset = datasets.CIFAR10('dataset/cifar10_data/',
-                                download=False,
+                                download=True,
                                 train=True,
                                 transform=trn_transform)
 
     val_dataset = datasets.CIFAR10('dataset/cifar10_data/',
-                                download=False,
+                                download=True,
                                 train=False,
                                 transform=val_transform)
 
